@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details - Bloom IT Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-gradient {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        }
+        
+        .bank-gradient {
+            background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+        }
+        
+        .copy-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2c3e50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .copy-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .qr-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="gradient-bg shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Company Name -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center justify-center w-12 h-12 bg-white rounded-xl shadow-md">
+                        <i class="fas fa-code-branch text-2xl gradient-text" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">BLOOM IT SOLUTIONS</h1>
+                        <p class="text-blue-100 text-sm">Innovating Tomorrow's Technology</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-white hover:text-blue-200 font-medium transition duration-300">Home</a>
+                    <a href="#" class="text-white hover:text-blue-200 font-medium transition duration-300">Services</a>
+                    <a href="#" class="text-white hover:text-blue-200 font-medium transition duration-300">About</a>
+                    <a href="#" class="text-white hover:text-blue-200 font-medium transition duration-300">Contact</a>
+                    <a href="#" class="bg-white text-indigo-700 px-4 py-2 rounded-lg font-semibold hover:bg-blue-50 transition duration-300">
+                        <i class="fas fa-phone-alt mr-2"></i>Get Support
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-white hover:text-blue-200 focus:outline-none" id="mobile-menu-button">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-indigo-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#" class="block text-white hover:bg-indigo-700 px-3 py-2 rounded-md">Home</a>
+                <a href="#" class="block text-white hover:bg-indigo-700 px-3 py-2 rounded-md">Services</a>
+                <a href="#" class="block text-white hover:bg-indigo-700 px-3 py-2 rounded-md">About</a>
+                <a href="#" class="block text-white hover:bg-indigo-700 px-3 py-2 rounded-md">Contact</a>
+                <a href="#" class="block text-white hover:bg-indigo-700 px-3 py-2 rounded-md">Get Support</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-12 mt-6">
+            <h1 class="text-4xl font-bold text-gray-800 mb-3">Payment Details</h1>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                Complete bank transfer information for payments to Bloom IT Solutions. Use the details below for UPI, NEFT, RTGS or IMPS transfers.
+            </p>
+        </div>
+        
+        <!-- Alert Banner -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8 rounded-r-lg">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-info-circle text-blue-500 text-xl"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-blue-700">
+                        <span class="font-semibold">Important:</span> Always verify the beneficiary name as <span class="font-bold">"BLOOM IT SOLUTIONS"</span> before making any payment.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Payment Details Card -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 hover-lift">
+                <div class="flex items-center mb-8">
+                    <div class="w-14 h-14 rounded-xl gradient-bg flex items-center justify-center mr-4">
+                        <i class="fas fa-university text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">Bank Transfer Details</h2>
+                        <p class="text-gray-600">Use these details for direct bank transfers</p>
+                    </div>
+                </div>
+                
+                <!-- Details Grid -->
+                <div class="space-y-6">
+                    <!-- Beneficiary Name -->
+                    <div class="border-l-4 border-indigo-500 pl-5 py-3 bg-gray-50 rounded-r-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium uppercase tracking-wider">
+                                    <i class="far fa-building mr-2"></i>Beneficiary Name
+                                </p>
+                                <p class="text-xl font-bold text-gray-800 mt-1">BLOOM IT SOLUTIONS</p>
+                            </div>
+                            <button class="copy-btn text-indigo-600 hover:text-indigo-800" data-copy="BLOOM IT SOLUTIONS">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Bank Name -->
+                    <div class="border-l-4 border-blue-500 pl-5 py-3 bg-gray-50 rounded-r-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium uppercase tracking-wider">
+                                    <i class="fas fa-landmark mr-2"></i>Bank Name
+                                </p>
+                                <p class="text-xl font-bold text-gray-800 mt-1">Equitas Small Finance Bank</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Account Number -->
+                    <div class="border-l-4 border-green-500 pl-5 py-3 bg-gray-50 rounded-r-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium uppercase tracking-wider">
+                                    <i class="fas fa-credit-card mr-2"></i>Account Number
+                                </p>
+                                <p class="text-xl font-bold text-gray-800 mt-1" id="account-number">200002320083</p>
+                            </div>
+                            <button class="copy-btn text-indigo-600 hover:text-indigo-800" data-copy="200002320083">
+                                <i class="far fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- IFSC Code -->
+                    <div class="border-l-4 border-purple-500 pl-5 py-3 bg-gray-50 rounded-r-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium uppercase tracking-wider">
+                                    <i class="fas fa-hashtag mr-2"></i>IFSC Code
+                                </p>
+                                <p class="text-xl font-bold text-gray-800 mt-1" id="ifsc-code">ESFB0003003</p>
+                            </div>
+                            <button class="copy-btn text-indigo-600 hover:text-indigo-800" data-copy="ESFB0003003">
+                                <i class="far fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Branch -->
+                    <div class="border-l-4 border-yellow-500 pl-5 py-3 bg-gray-50 rounded-r-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium uppercase tracking-wider">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>Branch
+                                </p>
+                                <p class="text-xl font-bold text-gray-800 mt-1">Koramangala, Bengaluru</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bank Logo Section -->
+                <div class="mt-10 pt-8 border-t border-gray-200">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 rounded-xl bank-gradient flex items-center justify-center mr-4">
+                            <i class="fas fa-university text-3xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">Equitas Small Finance Bank</h3>
+                            <p class="text-gray-600">Your Trusted Financial Partner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- QR Code & Instructions Card -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 hover-lift">
+                <div class="flex items-center mb-8">
+                    <div class="w-14 h-14 rounded-xl gradient-bg flex items-center justify-center mr-4">
+                        <i class="fas fa-qrcode text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">Quick UPI Payment</h2>
+                        <p class="text-gray-600">Scan QR code for instant payment</p>
+                    </div>
+                </div>
+                
+                <!-- QR Code Container -->
+                <div class="flex flex-col items-center justify-center mb-8">
+                    <div class=" bg-gray-100 w-50 rounded-2xl shadow-inner mb-6">               
+                    <img class="h-96 " src="./QR.jpeg" alt="">
+                    </div>
+                    
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Scan and Pay Here</h3>
+                        <p class="text-gray-600">Use Google Pay, PhonePe, Paytm or any UPI app</p>
+                    </div>
+                </div>
+                
+                <!-- Payment Instructions -->
+                <div class="bg-blue-50 rounded-xl p-6 border border-blue-100">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-info-circle text-blue-500 mr-3"></i>
+                        Payment Instructions
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Always verify the beneficiary name matches "BLOOM IT SOLUTIONS"</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">For UPI payments, use the QR code or UPI ID: bloomit@esfb</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Keep transaction reference number for future correspondence</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Payment confirmation email will be sent within 24 hours</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">For any payment issues, contact accounts@bloomitsolutions.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap justify-center gap-6 mt-12 mb-16">
+            <button id="print-btn" class="bg-white text-gray-800 px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl hover-lift border border-gray-200 flex items-center">
+                <i class="fas fa-print text-indigo-600 mr-3"></i>
+                Print Details
+            </button>
+            <button id="download-btn" class="gradient-bg text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl hover-lift flex items-center">
+                <i class="fas fa-download mr-3"></i>
+                Download as PDF
+            </button>
+            <button id="share-btn" class="bg-white text-gray-800 px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl hover-lift border border-gray-200 flex items-center">
+                <i class="fas fa-share-alt text-indigo-600 mr-3"></i>
+                Share Details
+            </button>
+            <button id="support-btn" class="bg-green-600 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl hover-lift flex items-center">
+                <i class="fas fa-headset mr-3"></i>
+                Payment Support
+            </button>
+        </div>
+        
+        <!-- Company Info Footer -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mt-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">BLOOM IT SOLUTIONS</h3>
+                    <p class="text-gray-600">
+                        Leading technology solutions provider specializing in software development, cloud solutions, and IT consulting.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Contact Information</h3>
+                    <div class="space-y-2">
+                        <p class="text-gray-600 flex items-center justify-center md:justify-start">
+                            <i class="fas fa-envelope text-indigo-600 mr-3"></i>
+                            accounts@bloomitsolutions.com
+                        </p>
+                        <p class="text-gray-600 flex items-center justify-center md:justify-start">
+                            <i class="fas fa-phone text-indigo-600 mr-3"></i>
+                            +91 80 4123 4567
+                        </p>
+                        <p class="text-gray-600 flex items-center justify-center md:justify-start">
+                            <i class="fas fa-globe text-indigo-600 mr-3"></i>
+                            www.bloomitsolutions.com
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Registered Address</h3>
+                    <p class="text-gray-600">
+                        #123, 4th Floor, Tech Park<br>
+                        Koramangala, Bengaluru<br>
+                        Karnataka - 560034<br>
+                        India
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-blue-100">© 2023 BLOOM IT SOLUTIONS. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-blue-200 transition duration-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-blue-200 transition duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-blue-200 transition duration-300">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-blue-200 transition duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copy Notification -->
+    <div class="copy-notification" id="copy-notification">
+        <i class="fas fa-check-circle mr-2"></i> Copied to clipboard!
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Copy to clipboard functionality
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const textToCopy = this.getAttribute('data-copy');
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showNotification();
+                });
+            });
+        });
+        
+        // Show copy notification
+        function showNotification() {
+            const notification = document.getElementById('copy-notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+        
+        // Button functionality
+        document.getElementById('print-btn').addEventListener('click', function() {
+            window.print();
+        });
+        
+        document.getElementById('download-btn').addEventListener('click', function() {
+            showNotification();
+            // In a real implementation, this would generate and download a PDF
+            console.log("PDF download functionality would be implemented here");
+        });
+        
+        document.getElementById('share-btn').addEventListener('click', function() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Payment Details - Bloom IT Solutions',
+                    text: 'Bank transfer details for Bloom IT Solutions',
+                    url: window.location.href,
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Link copied to clipboard. You can now share it.');
+                });
+            }
+        });
+        
+        document.getElementById('support-btn').addEventListener('click', function() {
+            window.location.href = 'mailto:accounts@bloomitsolutions.com?subject=Payment%20Support%20Request';
+        });
+        
+        // Add animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe cards for animation
+        document.querySelectorAll('.hover-lift').forEach(card => {
+            card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-500');
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
