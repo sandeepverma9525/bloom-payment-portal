@@ -460,23 +460,23 @@
             console.log("PDF download functionality would be implemented here");
         });
         
-        document.getElementById('share-btn').addEventListener('click', function() {
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Payment Details - Bloom IT Solutions',
-                    text: 'Bank transfer details for Bloom IT Solutions',
-                    url: window.location.href,
-                });
-            } else {
-                navigator.clipboard.writeText(window.location.href).then(() => {
-                    alert('Link copied to clipboard. You can now share it.');
-                });
-            }
-        });
+        // document.getElementById('share-btn').addEventListener('click', function() {
+        //     if (navigator.share) {
+        //         navigator.share({
+        //             title: 'Payment Details - Bloom IT Solutions',
+        //             text: 'Bank transfer details for Bloom IT Solutions',
+        //             url: window.location.href,
+        //         });
+        //     } else {
+        //         navigator.clipboard.writeText(window.location.href).then(() => {
+        //             alert('Link copied to clipboard. You can now share it.');
+        //         });
+        //     }
+        // });
         
-        document.getElementById('support-btn').addEventListener('click', function() {
-            window.location.href = 'mailto:bloomitsolution@gmail.com?subject=Payment%20Support%20Request';
-        });
+        // document.getElementById('support-btn').addEventListener('click', function() {
+        //     window.location.href = 'mailto:bloomitsolution@gmail.com?subject=Payment%20Support%20Request';
+        // });
         
         // Add animation to cards on scroll
         const observerOptions = {
@@ -499,5 +499,31 @@
             observer.observe(card);
         });
     </script>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.getElementById('share-btn')?.addEventListener('click', function () {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Payment Details - Bloom IT Solutions',
+                text: 'Bank transfer details for Bloom IT Solutions',
+                url: window.location.href,
+            }).catch(err => console.log(err));
+        } else {
+            navigator.clipboard.writeText(window.location.href)
+                .then(() => alert('Link copied to clipboard.'))
+                .catch(() => alert('Copy failed'));
+        }
+    });
+
+    document.getElementById('support-btn')?.addEventListener('click', function () {
+        window.location.href =
+            'mailto:bloomitsolution@gmail.com?subject=Payment%20Support%20Request';
+    });
+
+});
+</script>
+
 </body>
 </html>
